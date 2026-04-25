@@ -1,0 +1,25 @@
+{
+  "overview": "A full-stack Contract & Document Automation Platform where freelancers and admins can browse or create contract templates, dynamically fill them, simulate digital signatures, and store or download signed documents in a personal vault.",
+  "features": [
+    "Pre-built contract templates (NDA, Freelance Agreement, Service Agreement, SOW)",
+    "Custom template builder with placeholder syntax ({{FIELD}})",
+    "Dynamic contract form with real-time preview",
+    "Typed digital signature (name + date)",
+    "PDF download of signed contracts",
+    "Personal document vault with sortable contract history",
+    "Admin template management dashboard",
+    "Role-based access (Freelancer / Admin) via Internet Identity"
+  ],
+  "category": "productivity",
+  "tags": [
+    "contracts",
+    "documents",
+    "templates",
+    "legal",
+    "freelance",
+    "signature",
+    "vault",
+    "automation"
+  ],
+  "last_updated": "2026-04-12T09:16:51.482Z"
+}

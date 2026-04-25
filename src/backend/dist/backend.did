@@ -1,0 +1,111 @@
+type UserRole__1 = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserRole = 
+ variant {
+   admin;
+   freelancer;
+ };
+type UserId = principal;
+type UpdateTemplateArgs = 
+ record {
+   body: text;
+   category: TemplateCategory;
+   id: TemplateId;
+   name: text;
+   placeholders: vec text;
+ };
+type Timestamp = int;
+type TemplateId = nat;
+type TemplateCategory = 
+ variant {
+   custom;
+   freelanceAgreement;
+   nda;
+   serviceAgreement;
+   statementOfWork;
+ };
+type Template = 
+ record {
+   body: text;
+   category: TemplateCategory;
+   createdAt: Timestamp;
+   createdBy: UserId;
+   id: TemplateId;
+   isPreBuilt: bool;
+   name: text;
+   placeholders: vec text;
+   updatedAt: Timestamp;
+   version: nat;
+ };
+type Signature = 
+ record {
+   signedAt: Timestamp;
+   signerName: text;
+ };
+type SignContractArgs = 
+ record {
+   contractId: ContractId;
+   signerName: text;
+ };
+type PlaceholderValue = 
+ record {
+   placeholder: text;
+   value: text;
+ };
+type CreateTemplateArgs = 
+ record {
+   body: text;
+   category: TemplateCategory;
+   name: text;
+   placeholders: vec text;
+ };
+type CreateContractArgs = 
+ record {
+   clientName: text;
+   placeholderValues: vec PlaceholderValue;
+   templateId: TemplateId;
+ };
+type ContractStatus = 
+ variant {
+   draft;
+   signed;
+ };
+type ContractId = nat;
+type Contract = 
+ record {
+   clientName: text;
+   createdAt: Timestamp;
+   filledContent: text;
+   id: ContractId;
+   owner: UserId;
+   placeholderValues: vec PlaceholderValue;
+   signature: opt Signature;
+   status: ContractStatus;
+   templateCategory: text;
+   templateId: TemplateId;
+   templateName: text;
+   updatedAt: Timestamp;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole__1) -> ();
+  createContract: (args: CreateContractArgs) -> (Contract);
+  createTemplate: (args: CreateTemplateArgs) -> (Template);
+  deleteContract: (id: ContractId) -> (bool);
+  deleteTemplate: (id: TemplateId) -> (bool);
+  extractPlaceholders: (body: text) -> (vec text) query;
+  getCallerUserRole: () -> (UserRole__1) query;
+  getContract: (id: ContractId) -> (opt Contract) query;
+  getTemplate: (id: TemplateId) -> (opt Template) query;
+  getUserRole: () -> (UserRole) query;
+  isCallerAdmin: () -> (bool) query;
+  listMyContracts: () -> (vec Contract) query;
+  listTemplates: () -> (vec Template) query;
+  setUserRole: (role: UserRole) -> ();
+  signContract: (args: SignContractArgs) -> (Contract);
+  updateTemplate: (args: UpdateTemplateArgs) -> (Template);
+}

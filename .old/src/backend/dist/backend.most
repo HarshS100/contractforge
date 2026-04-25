@@ -1,0 +1,73 @@
+// Version: 1.0.0
+type ContractId__1012310142 = Nat;
+type ContractStatus__189337915 = {#draft; #signed};
+type Contract__1056357307 =
+  {
+    clientName : Text;
+    createdAt : Timestamp__301639476;
+    filledContent : Text;
+    id : ContractId__1012310142;
+    owner : UserId__158757552;
+    placeholderValues : [PlaceholderValue__1022355162];
+    signature : ?Signature__695879713;
+    status : ContractStatus__189337915;
+    templateCategory : Text;
+    templateId : TemplateId__141868339;
+    templateName : Text;
+    updatedAt : Timestamp__301639476
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PlaceholderValue__1022355162 = {placeholder : Text; value : Text};
+type Signature__695879713 =
+  {signedAt : Timestamp__301639476; signerName : Text};
+type TemplateCategory__657818736 =
+  {#custom; #freelanceAgreement; #nda; #serviceAgreement; #statementOfWork};
+type TemplateId__141868339 = Nat;
+type Template__810944557 =
+  {
+    body : Text;
+    category : TemplateCategory__657818736;
+    createdAt : Timestamp__301639476;
+    createdBy : UserId__158757552;
+    id : TemplateId__141868339;
+    isPreBuilt : Bool;
+    name : Text;
+    placeholders : [Text];
+    updatedAt : Timestamp__301639476;
+    version : Nat
+  };
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserRole__1054455867 = {#admin; #guest; #user};
+type UserRole__451090586 = {#admin; #freelancer};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable contractState :
+    {
+      contracts : Map__605269027<ContractId__1012310142, Contract__1056357307>;
+      var nextId : ContractId__1012310142
+    };
+  stable roleState :
+    {roles : Map__605269027<UserId__158757552, UserRole__451090586>};
+  stable templateState :
+    {
+      var nextId : TemplateId__141868339;
+      templates : Map__605269027<TemplateId__141868339, Template__810944557>
+    }
+};
